@@ -60,10 +60,10 @@ class Customer:
         self.purchase_history: list[Order] = []
 
     def add_order(self, order: Order) -> None:
-        pass
+        self.purchase_history.append(order)
 
     def verify(self) -> bool:
         pass
-
+    
     def get_purchase_history(self) -> list[Order]:
-        pass
+        return self.purchase_history
