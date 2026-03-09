@@ -6,3 +6,52 @@ Classes:
     Menu: The full menu, composed of MenuItem objects.
     Order: A customer order containing MenuItem entries and a total cost.
 """
+
+
+class MenuItem:
+    def __init__(self, name: str, price: float, category: str, popularity_rating: float):
+        self.name = name
+        self.price = price
+        self.category = category
+        self.popularity_rating = popularity_rating
+
+    def get_details(self) -> str:
+        pass
+
+
+class Menu:
+    def __init__(self):
+        self.items: list[MenuItem] = []
+
+    def add_item(self, item: MenuItem) -> None:
+        pass
+
+    def filter_by_category(self, category: str) -> list[MenuItem]:
+        pass
+
+
+class Order:
+    def __init__(self):
+        self.items: list[MenuItem] = []
+        self.total: float = 0.0
+
+    def add_item(self, item: MenuItem) -> None:
+        pass
+
+    def compute_total(self) -> float:
+        pass
+
+
+class Customer:
+    def __init__(self, name: str):
+        self.name = name
+        self.purchase_history: list[Order] = []
+
+    def add_order(self, order: Order) -> None:
+        pass
+
+    def verify(self) -> bool:
+        pass
+
+    def get_purchase_history(self) -> list[Order]:
+        pass
