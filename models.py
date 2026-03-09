@@ -24,10 +24,15 @@ class Menu:
         self.items: list[MenuItem] = []
 
     def add_item(self, item: MenuItem) -> None:
-        pass
+        self.items.append(item)
 
     def filter_by_category(self, category: str) -> list[MenuItem]:
-        pass
+        return [item for item in self.items if item.category == category]
+
+    def display_all(self) -> None:
+        print("Menu:")
+        for item in self.items:
+            print(" ", item.get_details())
 
 
 class Order:
