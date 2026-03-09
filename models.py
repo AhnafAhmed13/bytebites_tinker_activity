@@ -47,10 +47,11 @@ class Order:
         self.total: float = 0.0
 
     def add_item(self, item: MenuItem) -> None:
-        pass
+        self.items.append(item)
 
     def compute_total(self) -> float:
-        pass
+        self.total = sum(item.price for item in self.items)
+        return self.total
 
 
 class Customer:
