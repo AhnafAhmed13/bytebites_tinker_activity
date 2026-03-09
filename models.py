@@ -28,6 +28,12 @@ class Menu:
 
     def filter_by_category(self, category: str) -> list[MenuItem]:
         return [item for item in self.items if item.category == category]
+    
+    def sort_items(self, field: str, ascending: bool = True) -> list[MenuItem]:
+        valid_fields = {"name", "price", "category", "popularity_rating"}
+        if field not in valid_fields:
+            raise ValueError(f"Invalid field '{field}'. Choose from {valid_fields}")
+        return sorted(self.items, key=lambda item: getattr(item, field), reverse=not ascending)
 
     def display_all(self) -> None:
         print("Menu:")
