@@ -63,7 +63,7 @@ class Customer:
         self.purchase_history.append(order)
 
     def verify(self) -> bool:
-        pass
-    
+        return bool(self.name) and len(self.purchase_history) > 0
+
     def get_purchase_history(self) -> list[Order]:
         return self.purchase_history
