@@ -1,37 +1,14 @@
-from models import MenuItem, Menu
+from models import MenuItem, Menu, Order, Customer
 
-# Create MenuItem objects
-burger = MenuItem("Spicy Burger", 9.99, "Mains", 4.7)
-soda = MenuItem("Large Soda", 2.49, "Drinks", 3.9)
-cake = MenuItem("Chocolate Cake", 5.50, "Desserts", 4.5)
-water = MenuItem("Sparkling Water", 1.99, "Drinks", 4.1)
+# Test object attributes
+menu_item = MenuItem("Spicy Burger", 9.99, "Mains", 4.7)
+print(menu_item.name, menu_item.category, menu_item.price, menu_item.popularity_rating)
 
-print("\nAll items:")
-for item in [burger, soda, cake, water]:
-    print(item.get_details())
-
-# Create Menu object
 menu = Menu()
-print("\n---Before adding items---")
-menu.display_all()
+print(menu.items)
 
-# Add MenuItems to Menu
-menu.add_item(burger)
-menu.add_item(soda)
-menu.add_item(cake)
-menu.add_item(water)
+order = Order()
+print(order.items, order.total)
 
-print("\n---After adding items---")
-menu.display_all()
-
-# Filter Menu based on categories
-print("\nFiltered (Drinks):")
-for item in menu.filter_by_category("Drinks"):
-    print(" ", item.get_details())
-
-print("\nFiltered (Desserts):")
-for item in menu.filter_by_category("Desserts"):
-    print(" ", item.get_details())
-
-print("\nFiltered (Nonexistent):")
-print(" ", menu.filter_by_category("Sushi"))
+customer = Customer("John Doe")
+print(customer.name, customer.purchase_history)
