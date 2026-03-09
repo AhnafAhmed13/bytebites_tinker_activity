@@ -16,7 +16,7 @@ class MenuItem:
         self.popularity_rating = popularity_rating
 
     def get_details(self) -> str:
-        pass
+        return f"{self.name} | {self.category} | ${self.price:.2f} | Rating: {self.popularity_rating}"
 
 
 class Menu:
